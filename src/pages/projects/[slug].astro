@@ -1,11 +1,11 @@
 ---
 /**
  * Case Study Detail Page
- * 
+ *
  * Dynamic route that displays a comprehensive project case study following a structured
  * narrative format. Presents the complete story of a project from problem identification
  * through to measurable impact and learnings.
- * 
+ *
  * Narrative Structure (enforced order):
  * 1. Overview - High-level project summary
  * 2. Problem - Challenge being addressed
@@ -15,7 +15,7 @@
  * 6. Tech Stack - Technologies used
  * 7. Result & Impact - Quantitative metrics and qualitative outcomes
  * 8. Learnings - Insights and takeaways
- * 
+ *
  * Features:
  * - Static path generation for all project entries
  * - Structured case study presentation
@@ -26,9 +26,9 @@
  * - Scroll-to-top functionality
  * - Related content navigation
  * - Back navigation to projects list
- * 
+ *
  * Route: /projects/[slug]
- * 
+ *
  * @page
  */
 
@@ -40,14 +40,17 @@ import BackLink from '../../components/BackLink.astro';
 import RelatedContent from '../../components/RelatedContent.astro';
 import ImpactMetrics from '../../components/ImpactMetrics.astro';
 import { getCollection, getEntry, render } from 'astro:content';
-import { calculateReadingTime, formatReadingTime } from '../../utils/readingTime';
+import {
+  calculateReadingTime,
+  formatReadingTime,
+} from '../../utils/readingTime';
 
 /**
  * Generates static paths for all project entries
- * 
+ *
  * Queries the projects content collection and creates a route for each entry
  * using the entry ID as the slug parameter.
- * 
+ *
  * @returns Array of path objects with params
  */
 export async function getStaticPaths() {
@@ -61,7 +64,7 @@ const { slug } = Astro.params;
 
 /**
  * Retrieves the specific project entry by slug
- * 
+ *
  * Redirects to 404 if the project is not found.
  */
 const project = await getEntry('projects', slug!);
@@ -89,7 +92,6 @@ const {
   impact,
   learnings,
   relatedProjects,
-  relatedDecisions,
   status,
 } = project.data;
 
@@ -103,7 +105,7 @@ const statusInfo = statusConfig[status || 'completed'];
 
 /**
  * Calculates reading time from all case study content
- * 
+ *
  * Combines all text sections including overview, problem, approach, decisions,
  * impact, learnings, and optional markdown body to estimate total reading time.
  */
@@ -112,7 +114,9 @@ const allText = [
   problem,
   approach,
   ...constraints,
-  ...keyDecisions.map(d => `${d.decision} ${d.reasoning} ${d.alternatives?.join(' ') || ''}`),
+  ...keyDecisions.map(
+    (d) => `${d.decision} ${d.reasoning} ${d.alternatives?.join(' ') || ''}`
+  ),
   impact.qualitative,
   ...learnings,
   project.body || '',
@@ -121,7 +125,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
 ---
 
 <BaseLayout>
-  <SEO 
+  <SEO
     slot="head"
     title={`${title} - Case Study`}
     description={outcomeSummary}
@@ -144,29 +148,37 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     <!-- Case Study Header -->
     <header class="case-study-header">
       <div class="header-badges">
-        {status && status !== 'completed' && (
-          <span class:list={['status-badge', statusInfo.class]}>
-            {statusInfo.label}
-          </span>
-        )}
+        {
+          status && status !== 'completed' && (
+            <span class:list={['status-badge', statusInfo.class]}>
+              {statusInfo.label}
+            </span>
+          )
+        }
       </div>
       <h1>{title}</h1>
       <div class="case-study-meta">
         <span class="meta-item">{role}</span>
         <span class="meta-separator">·</span>
         <span class="meta-item">{year}</span>
-        {duration && (
-          <>
-            <span class="meta-separator">·</span>
-            <span class="meta-item">{duration}</span>
-          </>
-        )}
-        {teamSize && (
-          <>
-            <span class="meta-separator">·</span>
-            <span class="meta-item">{teamSize} {teamSize === 1 ? 'person' : 'people'}</span>
-          </>
-        )}
+        {
+          duration && (
+            <>
+              <span class="meta-separator">·</span>
+              <span class="meta-item">{duration}</span>
+            </>
+          )
+        }
+        {
+          teamSize && (
+            <>
+              <span class="meta-separator">·</span>
+              <span class="meta-item">
+                {teamSize} {teamSize === 1 ? 'person' : 'people'}
+              </span>
+            </>
+          )
+        }
         <span class="meta-separator">·</span>
         <span class="meta-item">{readingTime}</span>
       </div>
@@ -189,9 +201,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     <section class="case-study-section">
       <h2>Constraints</h2>
       <ul class="constraints-list">
-        {constraints.map((constraint) => (
-          <li>{constraint}</li>
-        ))}
+        {constraints.map((constraint) => <li>{constraint}</li>)}
       </ul>
     </section>
 
@@ -205,25 +215,27 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     <section class="case-study-section">
       <h2>Key Decisions</h2>
       <div class="decisions-list">
-        {keyDecisions.map((decision) => (
-          <div class="decision-item">
-            <h3 class="decision-title">{decision.decision}</h3>
-            <div class="decision-reasoning">
-              <strong>Reasoning:</strong>
-              <p>{decision.reasoning}</p>
-            </div>
-            {decision.alternatives && decision.alternatives.length > 0 && (
-              <div class="decision-alternatives">
-                <strong>Alternatives considered:</strong>
-                <ul>
-                  {decision.alternatives.map((alt) => (
-                    <li>{alt}</li>
-                  ))}
-                </ul>
+        {
+          keyDecisions.map((decision) => (
+            <div class="decision-item">
+              <h3 class="decision-title">{decision.decision}</h3>
+              <div class="decision-reasoning">
+                <strong>Reasoning:</strong>
+                <p>{decision.reasoning}</p>
               </div>
-            )}
-          </div>
-        ))}
+              {decision.alternatives && decision.alternatives.length > 0 && (
+                <div class="decision-alternatives">
+                  <strong>Alternatives considered:</strong>
+                  <ul>
+                    {decision.alternatives.map((alt) => (
+                      <li>{alt}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ))
+        }
       </div>
     </section>
 
@@ -231,21 +243,21 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     <section class="case-study-section">
       <h2>Tech Stack</h2>
       <ul class="tech-stack-list">
-        {techStack.map((tech) => (
-          <li>{tech}</li>
-        ))}
+        {techStack.map((tech) => <li>{tech}</li>)}
       </ul>
     </section>
 
     <!-- Result/Impact Section -->
     <section class="case-study-section">
       <h2>Result & Impact</h2>
-      
+
       {/* Display metrics with visualization */}
-      {impact.metrics && impact.metrics.length > 0 && (
-        <ImpactMetrics metrics={impact.metrics} />
-      )}
-      
+      {
+        impact.metrics && impact.metrics.length > 0 && (
+          <ImpactMetrics metrics={impact.metrics} />
+        )
+      }
+
       <p class="impact-qualitative">{impact.qualitative}</p>
     </section>
 
@@ -253,24 +265,21 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     <section class="case-study-section">
       <h2>Learnings</h2>
       <ul class="learnings-list">
-        {learnings.map((learning) => (
-          <li>{learning}</li>
-        ))}
+        {learnings.map((learning) => <li>{learning}</li>)}
       </ul>
     </section>
 
     <!-- Additional MDX Content (if any) -->
-    {Content && (
-      <section class="case-study-content">
-        <Content />
-      </section>
-    )}
+    {
+      Content && (
+        <section class="case-study-content">
+          <Content />
+        </section>
+      )
+    }
 
     <!-- Related Content -->
-    <RelatedContent 
-      relatedProjects={relatedProjects} 
-      relatedDecisions={relatedDecisions} 
-    />
+    <RelatedContent relatedProjects={relatedProjects} />
 
     <BackLink href="/projects" text="All projects" />
   </main>
@@ -384,7 +393,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     .constraints-list li::before,
     .tech-stack-list li::before,
     .learnings-list li::before {
-      content: "→";
+      content: '→';
       position: absolute;
       left: 0;
       color: var(--color-accent);
@@ -447,7 +456,7 @@ const readingTime = formatReadingTime(calculateReadingTime(allText));
     }
 
     .decision-alternatives li::before {
-      content: "•";
+      content: '•';
       position: absolute;
       left: 0;
       color: var(--color-accent);
