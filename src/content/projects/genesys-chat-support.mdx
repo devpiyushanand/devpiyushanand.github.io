@@ -1,0 +1,115 @@
+---
+title: 'Genesys – Chat Support Interface'
+role: 'Web Designer & Frontend Developer – Individual Contributor'
+year: 2016
+duration: '2 months'
+teamSize: 2
+outcomeSummary: 'Delivered the complete frontend build of an internal customer support chat interface built on the Genesys platform — translating client mockups into a real-time-ready, agent-optimised HTML5/CSS3 interface within a tight two-month engagement, from requirement analysis through to development team integration support'
+overview: "Built the frontend for an internal customer support chat application powered by the Genesys platform — one of the world's leading enterprise customer engagement systems. The interface was designed for support agents handling live customer queries, giving them a fast, distraction-free environment to receive, manage, and respond to incoming chat requests in real time. Working as the sole frontend contributor, owned the full delivery lifecycle from requirement analysis and timeline estimation through to pixel-accurate HTML5/CSS3 build from client mockups and hands-on development team integration support — all within a two-month timeline."
+problem: 'Customer support teams relying on generic chat tools or overcomplicated enterprise dashboards faced a common problem: the interface got in the way of the conversation. Agents needed to see incoming requests immediately, respond without friction, and manage multiple concurrent chats without losing context — but most tools prioritised feature breadth over interaction speed. The Genesys-backed chat support interface needed a purpose-built frontend that put the conversation first: clean, fast, and designed specifically for the agent workflow, rather than adapted from a general-purpose messaging UI.'
+constraints:
+  - 'Genesys platform integration requirements constrained certain DOM structure and event model decisions at the frontend layer'
+  - 'Real-time chat UI required careful design of message thread states — incoming, sent, read, pending, and agent typing indicators — in static HTML/CSS before dynamic binding'
+  - 'Agent-facing tool demands extreme UI clarity — ambiguous controls or slow interactions directly impact customer resolution time'
+  - 'No frontend framework — built entirely in HTML5, CSS3, jQuery, and vanilla JavaScript'
+  - 'Two-month timeline as solo frontend contributor covering planning, build, and integration handoff'
+  - 'Design delivered as client mockups — implementation required faithful translation with no independent design decisions'
+approach: 'Began with a focused requirement analysis — reviewing the client mockups alongside available Genesys platform documentation to understand how the chat interface would integrate with the underlying agent routing and messaging infrastructure. Mapped all UI states not fully represented in the static mockups: incoming chat notification states, agent availability indicators, concurrent chat session management, message delivery status, and session end workflows. Produced a project timeline before build commenced, sequencing the work from the core chat window outward — message thread first, then agent controls and session management, then the queue and notification layer. jQuery handled the interactive layer throughout: real-time-ready message appending, typing indicator toggles, chat session tab switching, and AJAX-driven status updates. Supported the backend team through Genesys integration, resolving event binding and DOM structure issues as they emerged.'
+keyDecisions:
+  - decision: 'Build the message thread as the primary UI anchor before any surrounding chrome'
+    reasoning: 'In a chat support interface, the conversation thread is the product — everything else (agent controls, session list, status indicators) exists to serve it. Building the message thread component first established the correct visual hierarchy and interaction rhythm for the entire application. It also revealed the full range of message states — incoming, outgoing, system messages, timestamps, typing indicators, read receipts — that every other component needed to accommodate, preventing mid-project layout conflicts when the surrounding chrome was added.'
+    alternatives:
+      - 'Build the agent dashboard shell first and embed the chat window within it'
+      - 'Build all components in parallel from the mockup layouts'
+      - 'Build the session queue and routing UI first as the entry point'
+  - decision: 'Agent-optimised interaction model with keyboard-first response patterns'
+    reasoning: 'Support agents handling live customer chats need to respond quickly — mouse-dependent workflows add seconds per interaction that compound across a full shift. Designing the response input, send action, and session switching with keyboard operability as a first-class concern (Enter to send, Tab to switch sessions, keyboard shortcuts for common responses) produced an interface that matched the pace of real agent work rather than slowing it down. This was a judgment call beyond the static mockups, applied within the spirit of the design.'
+    alternatives:
+      - 'Mouse-only interaction model following the mockups strictly'
+      - 'Custom keyboard shortcut system requiring agent training'
+      - 'Voice-input response option'
+  - decision: 'Genesys event model analysis before writing markup'
+    reasoning: "Genesys is an enterprise-grade platform with specific expectations about how frontend interfaces bind to its agent routing, chat session, and event APIs. Building the UI without understanding these constraints first — as with the elFinder engagement on Builditlive — would have produced markup that required structural rework during integration. A front-loaded platform analysis ensured the DOM structure, class naming, and JavaScript event patterns were compatible with Genesys's integration model from the first line of code."
+    alternatives:
+      - 'Build UI from mockups and adapt to Genesys constraints during integration'
+      - "Use Genesys's default UI components and override styles only"
+      - 'Defer platform analysis to the backend team and build in isolation'
+techStack:
+  - 'HTML5'
+  - 'CSS3'
+  - 'jQuery'
+  - 'JavaScript'
+  - 'Genesys Platform (frontend integration)'
+  - 'Responsive Design'
+  - 'CSS Animations'
+impact:
+  metrics:
+    - label: 'Platform'
+      value: 'Genesys enterprise chat integration'
+    - label: 'User Base'
+      value: 'Internal support agents'
+    - label: 'Delivery Model'
+      value: 'Solo frontend, 2 months'
+    - label: 'Interaction Focus'
+      value: 'Agent-optimised, real-time-ready UI'
+  qualitative: "The Genesys chat support interface gave the organisation's support agents a purpose-built environment designed around the speed and clarity demands of live customer conversations. The conversation-first layout and keyboard-optimised interaction model reduced the friction between receiving a customer request and delivering a response — directly supporting the platform's core goal of immediate, effective customer assistance. The Genesys platform integration, approached with upfront API analysis, produced a clean handoff that the backend team could build on without frontend restructuring. The engagement demonstrated the ability to work with enterprise communication platforms and design for the specific operational context of real-time agent workflows — a meaningfully different challenge from content or data management interfaces."
+learnings:
+  - 'Real-time interfaces require designing for states that static mockups cannot represent — typing indicators, message delivery status, concurrent session management, and connection loss handling must all be explicitly defined before build'
+  - 'Agent-facing tools have a different UX contract than consumer products — speed and clarity are not preferences, they are operational requirements that directly affect the quality of customer outcomes'
+  - 'Enterprise platform integrations reward upfront API analysis — Genesys, like elFinder, has opinions about the DOM; working with those opinions rather than against them is the difference between a clean integration and a rebuild'
+  - 'Keyboard-first interaction design in productivity tools is as important as visual design — agents spending hours in an interface benefit more from efficient keyboard workflows than from visual polish'
+  - 'Two-month engagements develop decision-making speed — there is no time for prolonged deliberation, so the ability to make fast, defensible technical choices becomes a survival skill'
+  - 'Chat UI appears simple on the surface but contains substantial state complexity — message ordering, concurrent sessions, delivery acknowledgement, and agent availability each represent a separate UI concern that must be resolved explicitly'
+featured: true
+status: 'completed'
+order: 16
+---
+
+## Requirements & Platform Analysis
+
+Established clarity on both the product requirements and the Genesys platform constraints before build began:
+
+- **Requirement analysis** — reviewed client mockups in full, catalogued the complete view and component inventory, and identified all agent workflow states across the chat interface
+- **Genesys platform study** — analysed available Genesys documentation to understand agent routing event model, chat session lifecycle, and DOM integration expectations before writing markup
+- **Interaction state mapping** — defined all states not represented in static mockups: incoming chat notification, agent availability status, concurrent session indicators, message delivery states, typing indicators, and session end workflows
+- **Project timeline and estimation** — produced a structured two-month delivery plan sequencing the build from the core message thread outward to session management and agent controls
+- **Backend integration scoping** — aligned with the development team on Genesys event binding points and data injection locations before HTML was written
+
+## Agent Chat Interface
+
+Built the core agent-facing chat UI with a conversation-first layout:
+
+- **Message thread component** — the primary UI anchor, displaying incoming customer messages, outgoing agent responses, system messages, and timestamps in a clean, chronological thread
+- **Message state indicators** — sent, delivered, and read receipt states with typing indicator animation for live conversation feedback
+- **Response input panel** — keyboard-optimised message composition area with Enter-to-send, character count, and quick-response shortcut support
+- **Concurrent session tabs** — multi-chat session management interface allowing agents to handle multiple simultaneous conversations with unread message badges and session status indicators
+- **Customer context panel** — sidebar displaying customer name, contact history, current issue category, and session metadata to give agents immediate context before responding
+
+## Agent Controls & Queue Management
+
+Built the operational layer surrounding the core conversation interface:
+
+- **Incoming chat notification** — alert panel surfacing new customer requests with accept/decline controls and queue position visibility
+- **Agent availability controls** — status selector allowing agents to set availability state (available, busy, away, offline) with real-time queue impact indicators
+- **Session queue view** — waiting customer list with queue position, wait time, and issue category for agents managing high-volume support periods
+- **Session end workflow** — structured chat closure flow with resolution categorisation, customer satisfaction prompt, and session summary for reporting
+- **Transfer and escalation controls** — interface for routing a chat session to a specialist agent or escalating to a voice call when chat resolution is not sufficient
+
+## Interactive Layer & Real-Time Readiness
+
+Built the full jQuery-powered interactive layer with real-time integration in mind:
+
+- **Real-time-ready message appending** — jQuery AJAX patterns for appending new incoming messages to the thread without page reload, structured for Genesys event hook binding
+- **Typing indicator animation** — CSS animation triggered by jQuery on agent and customer typing events, providing live conversational feedback
+- **Session tab switching** — instant context switch between concurrent chat sessions with unread state preservation and scroll position management per session
+- **Status update interactions** — AJAX-driven availability and session state changes reflected immediately in the agent UI without navigation
+- **Modal confirmation flows** — session end, transfer confirmation, and escalation workflows with clear, recoverable messaging
+
+## Development Team Integration
+
+Supported the backend team through Genesys platform integration:
+
+- **Genesys-compatible markup** — DOM structure and class naming aligned with Genesys event model expectations from the first line of code, minimising integration friction
+- **Event binding documentation** — annotated markup identifying all Genesys event hook points, message injection locations, and dynamic data binding zones for the backend team
+- **Integration support** — hands-on assistance resolving Genesys event binding, session state rendering, and CSS conflicts during the development environment integration phase
+- **Cross-browser validation** — tested and resolved rendering and interaction inconsistencies across Chrome, Firefox, Internet Explorer, and Safari throughout the integration and QA phase

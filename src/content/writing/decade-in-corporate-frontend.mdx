@@ -1,0 +1,143 @@
+---
+title: 'What More Than a Decade in Corporate Frontend Taught Me'
+description: "An honest account of what ten-plus years building frontend systems for enterprise clients actually feels like — the craft, the politics, the growth, the grind, and what I'd tell myself if I could go back."
+publishDate: 2025-07-24
+tags:
+  - 'career'
+  - 'frontend'
+  - 'corporate'
+  - 'engineering'
+  - 'reflection'
+  - 'leadership'
+draft: false
+---
+
+## Introduction
+
+Nobody tells you what corporate software development actually feels like from the inside. The job listings describe interesting problems and collaborative teams. The LinkedIn posts are about promotions and proud moments. The conference talks are about the elegant solution, not the three months of organisational friction that preceded it.
+
+I've spent more than a decade building frontend systems for enterprise clients — FedEx, HPCL, NCR, Orpak, among others. Angular, TypeScript, RxJS, team leadership, technical audits, legacy migrations, mentorship, impossible timelines, and more meetings than I can account for. I've worked on platforms used by thousands of people daily and on internal tools that maybe fifty people ever touched. I've been the most junior person in the room and the technical lead. I've been proud of what I shipped and embarrassed by what I had to ship.
+
+This is what I actually learned. The parts that shaped me, the parts that wore me down, and the parts I'm still working through.
+
+## The Craft Gets Better. But So Does Your Relationship With It.
+
+In the early years, I thought being a good frontend developer meant knowing the most. The person who could answer every question about Angular internals, who had read the TypeScript handbook end to end, who could spot an off-by-one error in someone else's code in thirty seconds — that was the goal. Technical depth was the whole game.
+
+That's not wrong exactly, but it's incomplete in a way that took years to understand.
+
+The craft does get better over time. The gap between what I could build in year two and what I can build now is real and significant. Pattern recognition improves. You develop an instinct for the problems that look simple but aren't, and the ones that look complex but aren't either. You stop reaching for the framework and start reaching for the right tool. You write less code to do more.
+
+But the more important shift was in how I relate to the craft itself. Early on, I took code personally. A code review comment felt like a comment about me. A bad architectural decision I'd made felt like evidence of a fundamental inadequacy. I'd rewrite something three times not because the first version was wrong, but because I couldn't tolerate that it wasn't perfect.
+
+Corporate environments force you to make peace with imperfection faster than you'd like. Production systems don't wait for elegant solutions. Clients don't pay for refactors that don't ship features. Deadlines are real. And the hardest skill I developed — one that I'm not sure you can teach — is knowing when good enough is actually good, and when it's a debt you'll regret in eighteen months.
+
+I still care deeply about code quality. I care more than most people I've worked with. But I've learned to direct that care strategically rather than equally, and that's made me more effective and, honestly, a lot less miserable.
+
+## Enterprise Codebases Will Humble You
+
+I don't care how good you are. The first time you open a large enterprise codebase that's been maintained by fifteen developers across eight years, you will feel lost.
+
+Not lost in the "I don't understand the technology" sense — lost in the "I can't figure out how anyone decided to build it this way" sense. Dead code that nobody dares delete because nobody knows if something depends on it. A naming convention that made sense to someone in 2014 and has been faithfully propagated ever since, despite making no sense. Services that do six things, none of them related. CSS so tangled that changing a margin in one place breaks a layout somewhere completely unconnected.
+
+The lesson I took from this, eventually, is that almost all of it made sense when it was written. The developers who built those systems weren't incompetent. They were responding to constraints — tight deadlines, changing requirements, limited documentation, team turnover — the same constraints I was working under. The sediment you dig through on a legacy codebase is a record of a team doing their best under pressure, not a monument to bad engineering.
+
+That reframe matters because it changes how you approach the work. You stop trying to assign blame for the state of things and start focusing on making it incrementally better. You get less frustrated. You make better decisions.
+
+The FedEx ECAM codebase was Angular v4 when I took it over. Fourteen major versions behind. Security vulnerabilities in the authentication flow. Inconsistent patterns in every module. It would have been easy to be contemptuous about it. But it had been in production, serving enterprise B2B customers, for years. It worked. That deserves some respect, even as you're fixing it.
+
+## Nobody Teaches You the Politics
+
+This is the one they really don't prepare you for.
+
+Purely technical decisions are rare in corporate environments. Most decisions that feel technical are actually political — shaped by team ownership, client relationships, budget cycles, management preferences, and the career interests of the people in the room. Understanding that dynamic early would have saved me years of frustration.
+
+I used to believe that the best technical argument would win. That if you presented the right evidence, reasoned clearly, and showed your work, the right decision would follow. That is true in a small team with aligned incentives and a shared definition of success. It is not consistently true in large organisations.
+
+I have watched obviously correct technical recommendations get rejected because they came from the wrong person, or the wrong team, or at the wrong moment in a relationship with a client. I have watched poor architectural choices get approved because the person proposing them was good at presenting to non-technical stakeholders. I've been on the receiving end of both dynamics.
+
+The honest lesson is that technical credibility is necessary but not sufficient. You also need to understand the room. Who has the actual decision-making authority? What are their real concerns — not the stated ones, but the ones underneath? What does a win look like for them? Answering those questions doesn't mean compromising your technical standards. It means understanding how to communicate those standards in terms that land.
+
+The technical audit I did at the start of the FedEx engagement was a genuinely good piece of engineering analysis. But the reason it secured a two-year commitment wasn't the quality of the analysis — it was that it gave the stakeholders transparency and control at a moment when they felt uncertain about the platform. The technical content and the political context worked together. I got lucky that time.
+
+## Imposter Syndrome Doesn't Disappear. It Changes Shape.
+
+I thought imposter syndrome was a junior developer problem. Something you grew out of once you'd accumulated enough experience to trust yourself.
+
+A decade in, I can tell you that it doesn't disappear. It just changes shape.
+
+In the early years, it sounded like: _I don't know enough. Someone is going to find out I'm not as good as they think._ It was about knowledge gaps — the things I hadn't learned yet.
+
+Later, it sounded more like: _I know enough, but am I making the right calls? The decisions I'm making now are more consequential. What if I'm wrong?_ When you're a lead, your blind spots don't just affect your own code. They affect the team's work, the client's platform, the junior developers you're responsible for developing.
+
+The thing I've come to is that the discomfort isn't the problem — it's actually appropriate feedback. Certainty in a technical lead is more dangerous than doubt. The developers I've respected most are the ones who hold their convictions firmly while remaining genuinely open to being wrong. The ones who confuse confidence with competence tend to make the biggest mistakes.
+
+What changed was my relationship to the feeling, not the feeling itself. I stopped treating doubt as evidence of inadequacy and started treating it as a prompt to think more carefully. That's a slow shift and I won't pretend it's complete.
+
+## You Will Spend a Lot of Time on Things That Don't Ship
+
+This is one of the harder truths of corporate development, and nobody who is trying to hire you will mention it.
+
+Projects get cancelled. Priorities shift. The feature you spent three weeks designing carefully gets deprioritised in a board-level restructure that had nothing to do with your work. The prototype that generated genuine excitement gets shelved when the client changes their mind about the direction. The refactoring initiative you made the case for gets indefinitely deferred because the business wants features, not maintenance.
+
+Early in my career, I found this genuinely demoralising. It felt like the work had been wasted. Like the time and care I'd put in had amounted to nothing.
+
+I've made a sort of peace with it, though I won't pretend it never stings. The reframe that helped: the work is never entirely wasted. The thinking you did during the design phase sharpens your judgment for the next project. The patterns you explored in the prototype inform your architectural decisions later. The case you made for the refactoring — even if it wasn't approved — is practice for making better cases in the future.
+
+The outcome is not the only thing that has value. The process has value too. That sounds like something you'd put on a motivational poster, but I've found it to be genuinely true in practice.
+
+## What Mentoring Gave Back to Me
+
+I started mentoring junior developers not because I was particularly interested in it, but because it became part of the role. I was the senior developer. Junior developers had questions. It was part of the job.
+
+What I didn't expect was how much it would teach me about my own understanding.
+
+When you try to explain something to someone who doesn't have your context, you find out very quickly which parts of your understanding are solid and which parts you've been paper-covering with familiarity. I thought I understood RxJS well until a junior developer asked me why we used `switchMap` instead of `mergeMap` in a particular service, and I found myself reaching for "it's just the convention" before stopping myself and actually working through the answer.
+
+Mentoring forces you to articulate the tacit knowledge you've accumulated — the judgment calls, the heuristics, the patterns that feel obvious to you after years but aren't obvious to someone earlier in their career. That articulation process is valuable for the mentee, but it's also valuable for you. It turns intuition into something more explicit and transferable.
+
+The other thing mentoring gave me was perspective on my own growth. Watching junior developers go from tentative to confident across a year of working together reminded me of how far I'd come from the version of myself that felt equally tentative. That's easy to forget when you're inside the daily grind of it.
+
+## The Loneliness Nobody Talks About
+
+This one is personal and I'm including it because I think it's real and underacknowledged.
+
+Corporate software development is a largely solitary intellectual activity performed in proximity to other people. You spend most of your time in your own head — debugging, designing, reasoning through tradeoffs — surrounded by a team that is simultaneously doing the same thing. The collaboration is real but so is the isolation.
+
+When I was deep in a difficult migration, there were days when the hardest part wasn't the technical problem — it was the absence of anyone to think through it with at the depth it needed. Technical leads often sit in a strange place in a team: senior enough that the junior developers can't fully engage with the complexity you're navigating, and without a peer at the same level in the room.
+
+I've found partial solutions. Writing — which is why articles like this one exist. Deliberate peer relationships outside the immediate project context. The kind of code review culture where you write the reasoning, not just the feedback, because the act of articulation is itself a form of thinking aloud.
+
+But I want to name it honestly: the loneliness is real, and I think a lot of developers feel it and interpret it as a personal failing rather than a structural feature of the work.
+
+## The Meetings. God, The Meetings.
+
+I will not spend too long on this because everyone who has worked in a corporate environment knows what I mean, and everyone who hasn't won't fully believe it until they're living it.
+
+There is a version of a meeting that is a genuinely useful alignment tool — a focused conversation between the right people that resolves something that couldn't be resolved asynchronously. I've had those meetings. They're valuable.
+
+And then there is the median corporate meeting, which exists somewhere on a spectrum from "this could have been an email" to "I'm not sure this even needed to be a document." The planning meetings that plan other planning meetings. The status updates where the status is that nothing has changed since the last status update. The stakeholder calls where the stakeholders are in the room to be seen to be engaged rather than because their input is needed.
+
+The skill I developed — slowly, and with more frustration than I'd like to admit — was learning which meetings to influence and which ones to let pass over me. Not every meeting you can't change needs to bother you. Some of them are just the operating cost of working in a large organisation. Spending energy resenting the cost is worse than just paying it.
+
+## What I'd Tell Myself at Year One
+
+If I'm honest, there's one thing above everything else I'd go back and say.
+
+Stop trying to prove yourself through output. Junior developers — and I was no exception — tend to believe that the way to demonstrate value is to produce more: more features, more code, more answers, more visible activity. The quantity of contribution as a proxy for quality of contribution.
+
+The developers I've come to respect most are not the ones who produced the most. They're the ones who asked the best questions. Who slowed down before a decision rather than after it. Who said "I don't know, let me find out" instead of confabulating confidence. Who made the people around them better rather than just making themselves more visible.
+
+That shift — from proving yourself to making the work better — takes time and it's uncomfortable because it's less legible to the people above you, at least initially. But it's where the actual career lives. And it's where the actual satisfaction lives too, which matters more than people say it does until they've spent a few years chasing the other thing.
+
+## Conclusion
+
+A decade in corporate frontend has given me things I'm genuinely grateful for. Technical depth I wouldn't have built without the pressure of real production systems and real clients. Leadership experience I wouldn't have found in a more comfortable environment. A fairly clear-eyed view of my own strengths and the gaps I'm still closing.
+
+It has also cost things. Time I won't get back. Energy spent on problems that turned out not to matter. Some erosion of the pure enthusiasm I had for the craft when I was starting out, before I understood how much of the job is navigating organisations rather than writing code.
+
+The net is positive. I think. But I want to be honest that it's a net — that the positive and the cost both exist, and that anyone telling you the corporate engineering path is just growth and opportunity is either very lucky or not being fully straight with you.
+
+The thing that kept me here till now, is this: the problems are real, the craft is genuinely interesting, and on the days when something you built works well for the people using it — really works, in the way you intended — that still feels like enough.
+
+Most days, it is.

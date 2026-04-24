@@ -1,0 +1,172 @@
+---
+/**
+ * Projects Index Page with Pagination
+ *
+ * Lists all projects as case studies with impact summaries and pagination support. Displays
+ * project cards with title, outcome summary, role, year, and tech stack. Uses a rest parameter
+ * route to handle both the first page (/projects) and subsequent pages (/projects/2, etc.).
+ *
+ * Features:
+ * - Queries all projects from content collection
+ * - Smart sorting: custom order → year (descending - newest first)
+ * - Pagination with 5 projects per page
+ * - Dynamic page statistics showing current range and featured count
+ * - SEO optimization per page
+ * - Empty state handling
+ *
+ * Routes:
+ * - /projects (page 1)
+ * - /projects/2 (page 2)
+ * - /projects/3 (page 3)
+ * - etc.
+ *
+ * @page
+ */
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SEO from '../../components/SEO.astro';
+import Pagination from '../../components/Pagination.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import PageStats from '../../components/PageStats.astro';
+import { getCollection } from 'astro:content';
+import { pagesConfig } from '../../pages.config';
+import type { GetStaticPaths } from 'astro';
+
+/**
+ * Generates static paths for all paginated pages
+ *
+ * Queries all projects, applies smart sorting (custom order → year descending),
+ * and creates pagination paths. Page 1 uses undefined param to match /projects route,
+ * while subsequent pages use numeric params (/projects/2, /projects/3, etc.).
+ *
+ * @returns Array of path objects with params and props for each page
+ */
+export const getStaticPaths: GetStaticPaths = async () => {
+  const projectsPerPage = 7;
+
+  const allProjects = await getCollection('projects');
+
+  /**
+   * Sorts projects with intelligent prioritization
+   *
+   * Sorting logic:
+   * 1. If both projects have an 'order' field, sort by order (ascending)
+   * 2. Projects with 'order' field are prioritized over those without
+   * 3. Projects without 'order' are sorted by year (descending - newest first)
+   *
+   * This allows manual curation of featured projects while maintaining
+   * chronological order for others.
+   */
+  const sortedProjects = allProjects.sort((a, b) => {
+    // If both have order field, sort by order
+    if (a.data.order !== undefined && b.data.order !== undefined) {
+      return a.data.order - b.data.order;
+    }
+    // If only one has order, prioritize it
+    if (a.data.order !== undefined) return -1;
+    if (b.data.order !== undefined) return 1;
+    // Otherwise sort by year (descending)
+    return b.data.year - a.data.year;
+  });
+
+  const totalPages = Math.ceil(sortedProjects.length / projectsPerPage);
+
+  return Array.from({ length: totalPages }, (_, i) => {
+    const page = i + 1;
+    const start = i * projectsPerPage;
+    const end = start + projectsPerPage;
+
+    return {
+      params: { page: page === 1 ? undefined : String(page) },
+      props: {
+        projects: sortedProjects.slice(start, end),
+        currentPage: page,
+        totalPages,
+        totalProjects: sortedProjects.length,
+        featuredCount: sortedProjects.filter((p) => p.data.featured).length,
+      },
+    };
+  });
+};
+
+interface Props {
+  /** Projects for the current page */
+  projects: Awaited<ReturnType<typeof getCollection<'projects'>>>;
+
+  /** Current page number (1-indexed) */
+  currentPage: number;
+
+  /** Total number of pages */
+  totalPages: number;
+
+  /** Total count of all projects */
+  totalProjects: number;
+
+  /** Count of featured projects */
+  featuredCount: number;
+}
+
+const { projects, currentPage, totalPages, totalProjects, featuredCount } =
+  Astro.props;
+const projectsPerPage = 7;
+
+/**
+ * Generates page title based on current page number
+ *
+ * Page 1 shows the main title, subsequent pages include page number.
+ */
+const pageTitle =
+  currentPage === 1
+    ? pagesConfig.projects.title
+    : `${pagesConfig.projects.title} - Page ${currentPage}`;
+---
+
+<BaseLayout>
+  <SEO
+    slot="head"
+    title={pageTitle}
+    description={pagesConfig.projects.description}
+    type="website"
+  />
+
+  <main class="page-container">
+    <header class="page-header">
+      <h1 class="page-title">{pagesConfig.projects.heading}</h1>
+      <p class="page-intro">
+        {pagesConfig.projects.intro}
+      </p>
+      <PageStats
+        text={totalPages > 1
+          ? `Showing ${(currentPage - 1) * projectsPerPage + 1}–${Math.min(currentPage * projectsPerPage, totalProjects)} of ${totalProjects} projects · ${featuredCount} featured`
+          : `${totalProjects} projects · ${featuredCount} featured`}
+      />
+    </header>
+
+    {
+      projects.length > 0 ? (
+        <div class="card-list">
+          {projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              slug={project.id}
+              outcomeSummary={project.data.outcomeSummary}
+              role={project.data.role}
+              year={project.data.year}
+              techStack={project.data.techStack}
+              featured={project.data.featured}
+              status={project.data.status}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">No projects available yet.</p>
+      )
+    }
+
+    <Pagination
+      currentPage={currentPage}
+      totalPages={totalPages}
+      baseUrl="/projects"
+    />
+  </main>
+</BaseLayout>

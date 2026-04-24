@@ -1,0 +1,114 @@
+---
+title: 'Progistics – Tag Alerts (Bug Alert Monitoring Platform)'
+role: 'Frontend Developer – Team Lead'
+year: 2016
+duration: '2 months'
+teamSize: 3
+outcomeSummary: 'Delivered the complete frontend build of a bug alert monitoring and assignment platform using Angular 2 — translating client mockups into a modular interface with operational alert workflows, self-assignment patterns, and backend integration support within a two-month engagement'
+overview: 'Built the frontend for Progistics Tag Alerts — an internal support platform that enabled engineers to monitor, manage, and self-assign bug alerts from a single interface. The platform gave technical teams a unified view of incoming alerts, ownership status, and issue patterns. This was the first engagement using Angular 2, marking a shift from jQuery-based builds toward component-driven frontend architecture.'
+problem: 'Support teams handling high-volume bug alerts lacked a dedicated platform to triage notifications, assign ownership, and understand alert activity. They relied on fragmented tools like email, spreadsheets, and generic ticket systems, which made it hard to claim alerts quickly or identify recurring issues. Progistics Tag Alerts solved this by providing a focused interface for alert monitoring, ownership workflows, and operational visibility.'
+constraints:
+  - 'Alert management required a maintainable frontend architecture built from client mockups'
+  - 'Self-assignment workflows needed optimistic UI patterns to feel responsive under heavy load'
+  - 'Angular 2 was new at the time, so the learning curve had to fit within the two-month delivery window'
+  - 'All modules were built from client-supplied mockups with no independent visual changes'
+  - 'Integration with the backend alert pipeline required the frontend structure to match the data model from the outset'
+approach: 'Started with requirement analysis — reviewing the full mockup set and mapping module scope, alert state transitions, and assignment workflows before creating the project timeline. Angular 2 was chosen early because its component model and data binding were better suited to the platform than imperative jQuery updates. I and my team built the application module by module: alert overview, alert detail and assignment, and operational summary views. Each module was a self-contained Angular 2 component, keeping concerns separated and the backend integration surface predictable. jQuery remained in place for specific interaction patterns where Angular 2 tooling was less mature. '
+keyDecisions:
+  - decision: 'Angular 2 as the primary framework over a pure jQuery approach'
+    reasoning: 'The platform needed a structured, maintainable frontend architecture as alert management complexity grew. Angular 2’s component model and data binding made the interface easier to maintain than imperative jQuery updates and supported a clearer separation of concerns.'
+    alternatives:
+      - 'Pure jQuery with manual DOM updates for alert state'
+      - 'AngularJS 1.x'
+      - 'React'
+  - decision: 'Self-assignment UI with optimistic state updates'
+    reasoning: 'Support engineers needed alert claiming to feel immediate. Optimistic UI updates reflected the assignment instantly while the backend confirmed the action, creating a responsive experience that suited fast-paced support work.'
+    alternatives:
+      - 'Server-confirmed assignment before UI update'
+      - 'Pessimistic locking until confirmation'
+      - 'Batch assignment instead of individual claims'
+  - decision: 'Modular Angular 2 component structure mapped to the mockup modules'
+    reasoning: 'The mockups defined clear functional areas — alert overview, detail, assignment, and operational summaries. Mapping these to Angular 2 components with encapsulated templates, styles, and logic produced a codebase where each module could be developed and integrated independently.'
+    alternatives:
+      - 'Monolithic templates with shared global scripts'
+      - 'Component-per-UI-element instead of per module'
+      - 'Shared template files with conditional rendering per module'
+techStack:
+  - 'Angular 2'
+  - 'TypeScript'
+  - 'HTML5'
+  - 'CSS3'
+  - 'jQuery'
+  - 'JavaScript'
+  - 'Responsive Design'
+  - 'Component Architecture'
+  - 'Backend Integration'
+impact:
+  metrics:
+    - label: 'Framework Milestone'
+      value: 'First Angular 2 engagement'
+    - label: 'Operational Visibility'
+      value: 'Unified alert monitoring interface'
+    - label: 'Delivery Model'
+      value: '3 team members, 2 months'
+    - label: 'Architecture'
+      value: 'Modular Angular 2 components'
+  qualitative: 'Progistics Tag Alerts gave support teams a dedicated alert monitoring interface for managing bug alerts, assigning ownership, and spotting recurring issues. The assignment workflows reduced duplicate effort and unclaimed alerts during busy periods. This engagement was a major personal milestone: the first production use of Angular 2, establishing component-driven frontend architecture skills for future work.'
+learnings:
+  - 'Angular 2 required a different mindset than jQuery — components and data binding need upfront architecture'
+  - 'Support tools benefit from interfaces that feel responsive, so optimistic UI patterns are essential'
+  - 'Introducing a new framework during delivery is a calculated risk that must be justified by long-term architecture'
+  - 'Modular components make backend integration easier when each module has a clear contract'
+  - 'Monitoring tools should emphasise clarity and workflow efficiency over visual complexity'
+featured: true
+status: 'completed'
+order: 13
+---
+
+## Requirements & Planning
+
+Established a clear delivery foundation without depending on visual effects:
+
+- **Requirement analysis** — reviewed the full mockup set and mapped module scope, alert states, and self-assignment workflows
+- **Architectural scoping** — chose Angular 2 early for component structure and stable data handling instead of imperative DOM updates
+- **Workflow definition** — captured unrepresented states such as unassigned alerts, claim confirmation, resolution state, and assignment collisions
+- **Delivery planning** — created a two-month timeline that accounted for Angular 2 learning and module-by-module delivery
+- **Integration alignment** — aligned frontend structure with backend alert models before writing markup
+
+## Alert Dashboard & Management
+
+Built the primary alert management interface:
+
+- **Alert overview** — interface for monitoring open, assigned, and resolved bug alerts with severity badges, source tags, volume counters, and updated timestamps
+- **Alert list view** — filterable, sortable alert list with status indicators, category tags, assignment states, and time-since-detection markers
+- **Alert detail view** — full alert page with description, context, system source, severity, assignment history, and resolution notes
+- **Self-assignment workflow** — one-click alert claiming with optimistic UI updates and collision handling for simultaneously claimed alerts
+- **Status transitions** — controls for moving alerts through unassigned, in-progress, under review, and resolved states with clear timestamps
+
+## Operational Summary
+
+Delivered operational visibility through summary views:
+
+- **Alert trend summaries** — high-level summaries of alert volume and category patterns across the support environment
+- **Issue clustering** — grouped similar alerts and categories to help identify recurring problems
+- **Priority indicators** — surfaced critical alert types and urgent issues for faster triage
+- **Timeline summaries** — simplified activity logs showing recent alert changes and resolution progress
+- **Workflow transparency** — clear visibility into claim ownership and alert statuses for support teams
+
+## Angular 2 Component Architecture
+
+Built a modular component-driven frontend:
+
+- **Module-aligned components** — each functional area (overview, detail, assignment, summary) implemented as a self-contained Angular 2 component
+- **Data binding** — Angular 2 binding kept alert state updates declarative and reduced manual DOM handling
+- **TypeScript structure** — typed interfaces and services improved reliability and maintainability
+- **Service layer** — alert fetching, assignment actions, and state handling abstracted into Angular services to keep components focused on presentation
+
+## Development Team Integration
+
+Supported backend integration through handoff:
+
+- **Component-friendly markup** — templates and data bindings aligned with backend alert API structure
+- **Documentation** — annotated component templates highlighting inputs, event outputs, and integration hooks
+- **Integration support** — helped resolve template and state rendering issues during the development environment handoff
+- **Browser validation** — tested and fixed compatibility issues across Chrome, Firefox, Internet Explorer, and Safari

@@ -1,0 +1,43 @@
+---
+date: 2015-12-14
+title: 'The CSS Nightmare That Changed How I Build'
+type: 'learning'
+description: 'A cascading CSS issue that broke the responsive layout for users taught me the importance of component isolation, testing across browsers, and thinking about specificity. It was humbling, but it made me a significantly better frontend engineer.'
+skills:
+  - 'CSS Architecture'
+  - 'Responsive Design'
+  - 'Browser Testing'
+  - 'Component Design'
+---
+
+## What Happened
+
+I added a global utility class to improve spacing consistency across the site. It was a simple change—just adding some padding and margin rules to handle responsive layouts.
+
+The styles looked right on my system. They passed our design review. The pull request got approved.
+
+In production, on tablets and older browsers, the utility class inadvertently overrode nested component styles, breaking layouts across 20+ pages and causing a cascading layout shift that made the site nearly unusable on mobile devices.
+
+## The Aftermath
+
+The debugging session revealed several architectural problems:
+
+- We had no isolation between global styles and component styles
+- CSS specificity was a constant battle with no clear hierarchy
+- We weren't testing across different screen sizes and browsers
+- Our component styles assumed a specific DOM structure that wasn't enforced
+- Mobile testing was an afterthought, not part of the review process
+
+## How It Changed Me
+
+This incident fundamentally changed how I approach frontend architecture:
+
+**I design for constraint and isolation.** Global styles are dangerous. Component styles should be self-contained.
+
+**I test across browsers and devices.** What works in Chrome tells you almost nothing. Safari, Firefox, and mobile devices often reveal problems you never see in development.
+
+**I think about CSS specificity as a feature.** Utility classes are powerful, but they need clear scoping and documentation to avoid battles with component styles.
+
+**I make cross-browser and mobile testing non-negotiable.** Responsive design isn't something you bolt on at the end—it's fundamental.
+
+The incident was embarrassing, but I'm grateful for the lessons. I've prevented similar cascading style issues many times since by applying what I learned that day.
